@@ -4,8 +4,10 @@
 **[bokforax.se](https://bokforax.se)** — byggd efter svenska regler: bokföringslagen, moms med alla rutor, SIE 4 och
 filerna till Skatteverket.
 
-> **Gratis.** BokföraX är gratis att använda i den egna verksamheten. Berätta gärna vad som fungerar och vad som kan bli
-> bättre — se [Synpunkter och felrapporter](#synpunkter-och-felrapporter). Programmets källkod är inte publik.
+> **Gratis och gjort på fritiden.** BokföraX är gratis att använda i den egna verksamheten, och för redovisningsbyråer
+> även för kundernas bokföring. Programmet görs av en person på fritiden: det finns ingen support, och felrättningar och
+> nya funktioner kan ta tid. Berätta gärna vad som fungerar och vad som kan bli bättre — se
+> [Synpunkter och felrapporter](#synpunkter-och-felrapporter). Programmets källkod är inte publik.
 
 ![Hem](bilder/hem.png)
 
@@ -173,9 +175,16 @@ kvitton, personnummer eller kontonummer** — använd påhittade uppgifter. Mer 
 
 BokföraX är gratis att använda — även för din riktiga bokföring i din egen verksamhet — men får **inte säljas, hyras ut
 eller spridas vidare**. Hämta alltid programmet härifrån. Villkoren på vanlig svenska: [LICENS.md](LICENS.md); det är
-licenstexten i [LICENSE](LICENSE) (PolyForm Internal Use 1.0.0) som gäller.
+licenstexten i [LICENSE](LICENSE) (PolyForm Internal Use 1.0.0 med ett tillägg för redovisningsbyråer) som gäller.
 
-Programmet levereras i befintligt skick, utan garantier. Ansvaret för bokföringen och deklarationerna är alltid ditt —
-kontrollera siffrorna innan du skickar något till Skatteverket.
+**Redovisningsbyråer**, redovisningskonsulter och revisorer får använda BokföraX gratis för sina kunders bokföring, även
+när de tar betalt av kunderna för sitt arbete. Byråvyn ingår i programmet; det finns ingen separat byrålösning och inget
+att köpa. Programmet får inte säljas, hyras ut eller erbjudas som en tjänst åt andra än byråns egna kunder.
+
+**Gjort på fritiden, utan ansvar.** BokföraX görs gratis av en person på fritiden. Det finns ingen support, och
+felrättningar och nya funktioner görs när det finns tid — det kan ta tid, och det finns inga löften om när eller om.
+Programmet levereras i befintligt skick, utan garantier och utan ansvar för fel eller följderna av dem, så långt lagen
+tillåter. Ansvaret för bokföringen och deklarationerna är alltid ditt (och för en byrå byråns) — kontrollera siffrorna
+innan du skickar något till Skatteverket.
 
 BokföraX hette tidigare BokföraPro (till och med version 4.1).
