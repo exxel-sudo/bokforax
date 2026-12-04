@@ -47,8 +47,8 @@ filerna till Skatteverket.
 ## Dina uppgifter stannar hos dig
 
 Bokföringen sparas **på din egen dator**. Ingenting skickas till BokföraX:s utvecklare — inga konton, ingen molntjänst,
-ingen spårning. Det enda programmet hämtar själv från nätet är valutakurser (Riksbanken/ECB). Allt annat sker bara
-om du själv ställer in det. Ta gärna säkerhetskopior
+ingen spårning. Det enda programmet hämtar på egen hand från nätet är valutakurser (Riksbanken/ECB). Allt annat sker bara
+om du själv slår på det eller klickar. Ta gärna säkerhetskopior
 till ett USB-minne under **Inställningar → Säkerhetskopiering**.
 Hela integritetspolicyn: [INTEGRITET.md](INTEGRITET.md).
 
@@ -56,12 +56,25 @@ Hela integritetspolicyn: [INTEGRITET.md](INTEGRITET.md).
 
 Källkoden är inte publik, så här är det du behöver veta — och hur du själv kan kontrollera det.
 
-**Vad BokföraX gör med nätet.** Programmet kontaktar självt bara två adresser: **Riksbanken** (`api.riksbank.se`) och
-**Europeiska centralbanken** (`data-api.ecb.europa.eu`) för valutakurser. Inget annat — ingen inloggning, inget konto,
-ingen statistik eller spårning, ingen uppdateringskoll som skickar uppgifter. Det här sker bara om **du själv** ställer
-in det: att skicka fakturor med **din** e-post, att hämta kvitton från **din** e-postinkorg, att koppla till en **egen**
-server eller dela bokföringen med **dina** andra datorer i samma nätverk, webhooks till adresser **du** anger, och
-AI-assistenten (avstängd från början) som använder Claude från Anthropic eller ChatGPT från OpenAI med **din egen** API-nyckel — eller AI på datorn (Apple Intelligence på Mac eller en lokal modell), som inte skickar något.
+**Vad BokföraX gör med nätet.** På egen hand kontaktar programmet bara två adresser: **Riksbanken** (`api.riksbank.se`) och
+**Europeiska centralbanken** (`data-api.ecb.europa.eu`) för valutakurser. Det finns ingen inloggning, inget konto, ingen
+statistik och ingen spårning.
+
+Det här sker bara om **du själv** slår på det:
+
+- **E-post:** fakturor skickas med **din** e-post, och kvitton hämtas från **din** e-postinkorg.
+- **Försäljning och betalningar:** Shopify, WooCommerce, Stripe, PayPal, Zettle och SumUp hämtas med **din egen** nyckel.
+- **E-faktura via Peppol:** skickas och hämtas genom **ditt eget** konto hos en operatör (Qvalia eller e-invoice.be).
+- **Egen server, flera datorer och webben:** bokföringen delas mellan **dina** egna datorer, telefoner och webbläsare.
+- **Webhooks och API:** skickar det du väljer till adresser **du** anger.
+- **Nya versioner:** programmet tittar en gång om dagen på GitHubs offentliga sida (finns inte i butiksversionerna).
+- **AI-assistenten:** Claude från Anthropic eller ChatGPT från OpenAI med **din egen** API-nyckel, eller AI på datorn (Apple
+  Intelligence på Mac eller en lokal modell), som inte skickar något.
+
+Och det här hämtas bara när du **klickar**: företagsuppgifter från Bolagsverket (med din egen nyckel), kontroll av momsnummer
+i EU:s register VIES, nya skattetabeller från Skatteverket, branschsiffror från SCB och FN:s sanktionslista. Vad som skickas
+i varje fall står i [INTEGRITET.md](INTEGRITET.md).
+
 *Kontrollera själv:* koppla bort datorn från internet — BokföraX fungerar fullt ut, bara utan nya valutakurser.
 
 **Var dina uppgifter ligger.** Allt sparas på din dator i `%AppData%\BokforaX` (Microsoft Store-versionen från 5.6.0 i

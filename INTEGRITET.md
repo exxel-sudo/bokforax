@@ -93,11 +93,14 @@ Om du själv slår på det gör programmen också följande:
 - **Kundens egen sida:** slår du på den kan en kund med sin personliga länk se sina egna fakturor och offerter hos dig.
   Sidan ligger på din dator eller server, och du gör den själv nåbar. Med Cloudflare Tunnel packas trafiken upp hos
   Cloudflare på vägen.
+- **Momsnummer och skattetabeller:** klickar du på kontrollen av ett momsnummer skickas landskoden och numret till EU:s
+  register VIES. Skattetabeller hämtas från Skatteverkets öppna data när du klickar, och då skickas bara årtalet.
 - **Branschsiffror och sanktionslistor:** hämtas från SCB och FN bara när du klickar. Till SCB skickas bara SNI-koden och
   storleken. Till FN skickas ingenting, och jämförelsen med klienternas namn görs på din dator.
 - **E-post, kopplingar och webhooks:** fakturor och lönebesked skickas med ditt eget e-postkonto, och kvitton hämtas från
-  den e-postmapp du anger. Shopify, Stripe, PayPal, Zettle, SumUp och Bolagsverket hämtas med din egen nyckel. Webhooks
-  och API:t skickar det du väljer till adressen du anger.
+  den e-postmapp du anger. Shopify, WooCommerce, Stripe, PayPal, Zettle, SumUp och Bolagsverket hämtas med din egen nyckel.
+  E-fakturor via Peppol går genom ditt eget konto hos en operatör (Qvalia eller e-invoice.be). Webhooks och API:t skickar
+  det du väljer till adressen du anger.
 
 ### AI-assistenten
 
