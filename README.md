@@ -19,7 +19,8 @@ filerna till Skatteverket.
   huvudbok och kontoplan (BAS).
 - **Moms** — momsdeklarationen med alla rutor, periodisk sammanställning, omvänd moms, OSS, och filen till
   Skatteverket.
-- **Fakturor** — kundfakturor med egen logotyp, kreditfakturor, leverantörsfakturor och betalningar.
+- **Fakturor** — kundfakturor med egen logotyp, kreditfakturor, anstånd och betalningsplan, en egen sida där kunden ser
+  sina fakturor, leverantörsfakturor och betalningar.
 - **Affiliate och e-handel** — Amazon Associates (utbetalningar per marknadsplats, valutakurser från Riksbanken) och
   import från Shopify, Stripe och PayPal.
 - **Deklaration och bokslut** — NE, INK2, INK3 och INK4 med SRU-filer, K10, bokslut med periodiseringsfond och
@@ -69,14 +70,14 @@ Säkerhetskopiorna hamnar i samma mapp, och du kan välja en extra plats, till e
 (från 4.9.0) sparas också daterade, krypterade kopior i din egen Dropbox, Google Drive, OneDrive eller iCloud — själva
 bokföringen ligger kvar på datorn. Avinstallerar du programmet ligger bokföringen kvar.
 
-**Skannad efter virus.** Varje installationsfil skannas med Microsoft Defender innan den läggs upp här (5.18.0: inga
+**Skannad efter virus.** Varje installationsfil skannas med Microsoft Defender innan den läggs upp här (5.19.0: inga
 fynd). 4.2.0 kontrollerades också på VirusTotal (51 av 52 rena, ett maskininlärningsfalsklarm — se nedan).
 
 **Säkerhetsgranskad.** Programmet har granskats av flera oberoende granskningar med fokus på säkerhet (inloggningar,
 filer, nätverk), senast hela programmet i oktober 2026. Alla allvarliga och medelallvarliga fynd är rättade. Hittar du en brist:
 rapportera privat enligt [SECURITY.md](SECURITY.md).
 
-**Testat.** Varje version testas automatiskt med över 13 000 tester (moms, bokföring, SIE, filer, säkerhet) innan den
+**Testat.** Varje version testas automatiskt med över 14 000 tester (moms, bokföring, SIE, filer, säkerhet) innan den
 släpps, och startas på riktigt innan installationsfilen byggs.
 
 **Vem står bakom.** BokföraX utvecklas av en privatperson i Sverige, Nader, som själv använder programmet för sin
@@ -90,7 +91,7 @@ varningen inte visas.
 
 **Är filen säker?** Det är förståeligt att vara försiktig med en .exe-fil från nätet. Så här kan du kontrollera den:
 
-- **Antivirus:** installationsfilen för 5.18.0 är skannad med Microsoft Defender (virusdefinitioner 1.463.337.0) utan
+- **Antivirus:** installationsfilen för 5.19.0 är skannad med Microsoft Defender (virusdefinitioner 1.463.590.0) utan
   fynd. Du kan själv högerklicka på filen → **Skanna med Microsoft Defender**.
 - **VirusTotal** (ett 50-tal antivirusprogram på en gång): **51 av 52 hittar ingenting** —
   [se resultatet för 4.2.0](https://www.virustotal.com/gui/file/f5d04367fe20d6c4db36db44d3642eabdf22b3724f14cd68e2bab76f5f8ca04e). Ett enda program (Trapmine) ger en
@@ -100,8 +101,8 @@ varningen inte visas.
   den packar bara upp sina egna installationsfiler. De 100 programfiler som ingår (bland annat Microsofts .NET-filer)
   har 0 träffar. Utvecklarens kommentar om filen finns under
   [Community på VirusTotal](https://www.virustotal.com/gui/file/f5d04367fe20d6c4db36db44d3642eabdf22b3724f14cd68e2bab76f5f8ca04e/community).
-- **Att filen är oförändrad:** kör i PowerShell `Get-FileHash .\BokforaX-Setup-5.18.0.exe` — svaret ska vara
-  `737D8FEEB831475D1CE7D10E756D07CB6E4F109FB370C4BC5677813AE2EAC788` (står också under Releases).
+- **Att filen är oförändrad:** kör i PowerShell `Get-FileHash .\BokforaX-Setup-5.19.0.exe` — svaret ska vara
+  `3F209046631B45DD62152D619160D60D9F91ED2FC7DD5E5B13F18C9F3BFCFBA9` (står också under Releases).
 - **Hämta bara härifrån.** BokföraX sprids inte någon annanstans.
 
 **Prova först med ett exempelföretag.** **Hjälp → Prova med exempelföretag…** öppnar det påhittade företaget
@@ -157,7 +158,8 @@ ta från någon dag upp till en vecka. Samma rättning kommer alltså till Store
 
 **[BokföraX i App Store](https://apps.apple.com/se/app/bokf%C3%B6rax/id6818613018)**: fota kvitton, se översikten och
 godkänn i mobilen. Appen kopplas till BokföraX på din dator (eller till en egen BokföraX-server) med en engångskod
-under **Inställningar → Mobilkoppling** i Windows- eller Mac-programmet. Vill du bara titta först: tryck **Prova med demodata**
+under **Inställningar → Mobilkoppling** i Windows- eller Mac-programmet. Från version 1.15 kan ett litet företag också
+bokföra direkt i telefonen, utan dator. Vill du bara titta först: tryck **Prova med demodata**
 i appen, så visas ett påhittat företag utan koppling. **Krav:** iPhone med iOS 18 eller senare.
 
 ## Synpunkter och felrapporter

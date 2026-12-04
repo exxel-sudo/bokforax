@@ -1,6 +1,6 @@
 # Integritetspolicy för BokföraX
 
-*Gäller BokföraX för Windows och Mac, iPhone-appen och webbåtkomsten. Senast ändrad 2026-10-28.*
+*Gäller BokföraX för Windows och Mac, iPhone-appen och webbåtkomsten. Senast ändrad 2026-12-04.*
 
 ## Kortfattat
 
@@ -36,6 +36,9 @@ du inte själv skickar dem.
   eller någon annan.
 - Ett kvitto som inte kunnat skickas ligger krypterat i appens egen mapp tills det har skickats, och följer inte med i
   telefonens iCloud-säkerhetskopia. Kopplingens nyckel sparas i iPhones nyckelring.
+- Bokför du i telefonen utan dator (från version 1.15) sparas bokföringen, kvittona och fakturorna **bara i telefonen**. De
+  skickas inte till någon dator och inte till utvecklaren. De ingår i telefonens egen säkerhetskopia, till exempel iCloud,
+  om du har den på, och i de säkerhetskopior och filer som du själv sparar.
 - Den senast hämtade översikten sparas i telefonen så att den syns utan uppkoppling, och Apple Watch visar samma siffror.
   Widgetarna på hem- och låsskärmen visar bara siffror som appen själv har hämtat; har du Face ID-låset påslaget sparas
   inga siffror för widgetarna.
@@ -87,6 +90,11 @@ Om du själv slår på det gör programmen också följande:
 - **Molnbackup och andra plats:** säkerhetskopiorna läggs i en mapp som till exempel Dropbox, OneDrive, Google Drive eller
   iCloud synkar. Då krypteras de alltid med ditt lösenord innan de lämnar datorn. Molntjänsten blir mottagare av den
   krypterade filen och kan ha servrar utanför EU.
+- **Kundens egen sida:** slår du på den kan en kund med sin personliga länk se sina egna fakturor och offerter hos dig.
+  Sidan ligger på din dator eller server, och du gör den själv nåbar. Med Cloudflare Tunnel packas trafiken upp hos
+  Cloudflare på vägen.
+- **Branschsiffror och sanktionslistor:** hämtas från SCB och FN bara när du klickar. Till SCB skickas bara SNI-koden och
+  storleken. Till FN skickas ingenting, och jämförelsen med klienternas namn görs på din dator.
 - **E-post, kopplingar och webhooks:** fakturor och lönebesked skickas med ditt eget e-postkonto, och kvitton hämtas från
   den e-postmapp du anger. Shopify, Stripe, PayPal, Zettle, SumUp och Bolagsverket hämtas med din egen nyckel. Webhooks
   och API:t skickar det du väljer till adressen du anger.
