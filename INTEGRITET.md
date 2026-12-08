@@ -1,6 +1,6 @@
 # Integritetspolicy för BokföraX
 
-*Gäller BokföraX för Windows och Mac, iPhone-appen och webbåtkomsten. Senast ändrad 2026-12-04.*
+*Gäller BokföraX för Windows och Mac, iPhone-appen och webbåtkomsten. Senast ändrad 2026-12-08.*
 
 ## Kortfattat
 
@@ -26,8 +26,10 @@ Bokföringen och säkerhetskopiorna sparas i `~/Library/Application Support/Bokf
 behållare under `~/Library/Containers`), loggarna i `~/Library/Logs/BokforaX` och en cache med kvittotext och sidbilder
 i `~/Library/Caches/se.bokforax.desktop`, som töms efter sju dagar.
 
-Loggarna på Windows och Mac kan innehålla namn på kunder och anställda. De sparas i 90 dagar och lämnar aldrig datorn om
-du inte själv skickar dem.
+Loggarna och felrapporterna på Windows och Mac kan innehålla namn på kunder och anställda. E-postadresser förkortas. De
+sparas i 90 dagar och lämnar aldrig datorn om du inte själv skickar dem.
+
+Filerna på datorn skyddas av datorns egen inloggning. Du kan dessutom kryptera bokföringen i programmet.
 
 ### iPhone
 
@@ -75,6 +77,10 @@ packas trafiken upp hos Cloudflare på vägen.
 Serverläget används bara om du själv sätter upp och kopplar till en egen BokföraX-server. Bokföringen ligger då på den
 servern, och datorerna, iPhone-appen och webbåtkomsten arbetar mot den.
 
+Servern har en egen logg med bland annat datorernas och telefonernas namn, användarnas namn, IP-adresser och vad som
+anropades. Den begränsas av storleken och inte av tiden: med Docker-installationen sparas de senaste 50 megabyten. Loggen
+stannar på servern.
+
 ## Vad programmen kontaktar på internet
 
 Programmen hämtar på egen hand bara **valutakurser** från Sveriges Riksbank (`api.riksbank.se`) och Europeiska
@@ -90,6 +96,19 @@ Om du själv slår på det gör programmen också följande:
 - **Molnbackup och andra plats:** säkerhetskopiorna läggs i en mapp som till exempel Dropbox, OneDrive, Google Drive eller
   iCloud synkar. Då krypteras de alltid med ditt lösenord innan de lämnar datorn. Molntjänsten blir mottagare av den
   krypterade filen och kan ha servrar utanför EU.
+  Molnbackup kan också skicka kopian direkt till en server som du anger, med WebDAV (till exempel Nextcloud) eller SFTP.
+  Den kopian är alltid krypterad med ditt lösenord, så den som driver servern får filen men kan inte läsa den.
+- **Reservkopia av serverns bokföring:** ligger bokföringen på en server kan en ansluten dator spara en kopia av den en
+  gång per dygn, med alla bolag och löner. Det är av från början, och serverns administratör bestämmer vilka som får göra
+  det. Kopian är krypterad, och nyckeln skyddas av datorns inloggning.
+- **Spegeln till en SQL-databas:** kopierar bokföringen till en databas som du själv anger (SQL Server, PostgreSQL, MySQL
+  eller MariaDB), till exempel för Excel eller Power BI. Löneregistren, namnen på de anställda och personnumren följer
+  bara med om du väljer det. Innehållet i databasen krypteras inte av BokföraX: den som driver databasen och alla som har
+  ett konto där kan läsa det.
+- **Aviseringar i webbläsaren:** går att slå på för varje telefon i webbappen. Inget skickas innan dess. Aviseringen går
+  genom webbläsarens egen pushtjänst: Google för Chrome, Apple för Safari, Mozilla för Firefox och Microsoft för Edge.
+  Innehållet är krypterat hela vägen från din BokföraX till telefonen. Pushtjänsten ser din IP-adress, vilken telefon det
+  gäller, när aviseringen skickas och hur stor den är, och kan ha servrar utanför EU.
 - **Kundens egen sida:** slår du på den kan en kund med sin personliga länk se sina egna fakturor och offerter hos dig.
   Sidan ligger på din dator eller server, och du gör den själv nåbar. Med Cloudflare Tunnel packas trafiken upp hos
   Cloudflare på vägen.
@@ -97,8 +116,8 @@ Om du själv slår på det gör programmen också följande:
   register VIES. Skattetabeller hämtas från Skatteverkets öppna data när du klickar, och då skickas bara årtalet.
 - **Branschsiffror och sanktionslistor:** hämtas från SCB och FN bara när du klickar. Till SCB skickas bara SNI-koden och
   storleken. Till FN skickas ingenting, och jämförelsen med klienternas namn görs på din dator.
-- **E-post, kopplingar och webhooks:** fakturor och lönebesked skickas med ditt eget e-postkonto, och kvitton hämtas från
-  den e-postmapp du anger. Shopify, WooCommerce, Stripe, PayPal, Zettle, SumUp och Bolagsverket hämtas med din egen nyckel.
+- **E-post, kopplingar och webhooks:** fakturor och lönebesked skickas med ditt eget e-postkonto, och kvitton kan hämtas ur
+  en brevlåda som du anger. Shopify, WooCommerce, Stripe, PayPal, Zettle, SumUp och Bolagsverket hämtas med din egen nyckel.
   E-fakturor via Peppol går genom ditt eget konto hos en operatör (Qvalia eller e-invoice.be). Webhooks och API:t skickar
   det du väljer till adressen du anger.
 
