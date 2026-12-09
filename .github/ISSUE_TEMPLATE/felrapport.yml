@@ -13,17 +13,21 @@ body:
     id: version
     attributes:
       label: Version
-      description: Står under Hjälp → Om BokföraX.
-      placeholder: "4.2.0"
+      description: "Står under Hjälp → Om BokföraX (på Macen BokföraX → Om BokföraX, på iPhone kugghjulet → Om BokföraX Mobil)."
+      placeholder: "5.20.0"
     validations:
       required: true
   - type: dropdown
     id: variant
     attributes:
-      label: Installation
+      label: Var hämtade du BokföraX?
       options:
-        - Installerad (installationsprogrammet)
-        - Portabel (ZIP-filen)
+        - "Windows: installationsprogrammet från GitHub"
+        - "Windows: Microsoft Store"
+        - "Mac: Mac App Store"
+        - "Mac: DMG-filen från bokforax.se eller GitHub"
+        - "iPhone: App Store"
+        - Webbversionen (i webbläsaren)
         - Byggd från källkoden
     validations:
       required: true
@@ -31,17 +35,20 @@ body:
     id: lage
     attributes:
       label: Läge
-      description: Står under Inställningar → Databas.
+      description: Står under Inställningar → Databas på datorn.
       options:
         - Lokal (bokföringen på datorn)
         - Server (min egen BokföraX-server)
+        - "iPhone: kopplad till BokföraX på datorn"
+        - "iPhone: bokför i telefonen"
     validations:
       required: true
   - type: input
     id: windows
     attributes:
-      label: Windows-version
-      placeholder: "Windows 11 23H2"
+      label: Dator eller telefon och version
+      description: Till exempel Windows 11 24H2, macOS 27.2, iOS 27.2 eller webbläsaren Firefox 140.
+      placeholder: "Windows 11 24H2"
   - type: textarea
     id: steg
     attributes:
@@ -72,7 +79,7 @@ body:
       label: Skärmbilder och felrapport
       description: |
         Dra in skärmbilder här — bara med påhittade uppgifter. Visades "Något gick fel": bifoga filen fel-….txt från
-        Hjälp → Öppna loggmappen efter att du har läst igenom den och tagit bort ditt användarnamn, bolagsnamn och
+        Hjälp → Öppna loggmappen (Mac: Hjälp → Visa loggarna i Finder) efter att du har läst igenom den och tagit bort ditt användarnamn, bolagsnamn och
         serveradresser. Bifoga aldrig bokforing.db, säkerhetskopior eller riktiga kvitton.
   - type: checkboxes
     id: integritet
