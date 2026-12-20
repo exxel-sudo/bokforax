@@ -13,7 +13,7 @@ body:
     attributes:
       label: Version
       description: Står under Hjälp → Om BokföraX.
-      placeholder: "5.23.0"
+      placeholder: "5.24.0"
   - type: textarea
     id: problem
     attributes:
