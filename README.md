@@ -86,9 +86,9 @@ bokföringen ligger kvar på datorn. Avinstallerar du programmet ligger bokföri
 **Skannad efter virus.** Varje installationsfil skannas med Microsoft Defender innan den läggs upp här (5.25.0: inga
 fynd). 4.2.0 kontrollerades också på VirusTotal (51 av 52 rena, ett maskininlärningsfalsklarm — se nedan).
 
-**Säkerhetsgranskad.** Programmet har granskats av flera oberoende granskningar med fokus på säkerhet (inloggningar,
-filer, nätverk), senast hela programmet i oktober 2026. Alla allvarliga och medelallvarliga fynd är rättade. Hittar du en brist:
-rapportera privat enligt [SECURITY.md](SECURITY.md).
+**Säkerhetsgranskad.** Hela koden har granskats i flera omgångar med AI-verktyg, senast i december 2026. Säkerheten
+(inloggningar, filer, nätverk) har också granskats för sig. De allvarliga säkerhetsbrister som hittades är rättade. Inget
+utomstående säkerhetsföretag har granskat programmet. Hittar du en brist: rapportera privat enligt [SECURITY.md](SECURITY.md).
 
 **Testat.** Varje version testas automatiskt med över 14 000 tester (moms, bokföring, SIE, filer, säkerhet) innan den
 släpps, och startas på riktigt innan installationsfilen byggs.
