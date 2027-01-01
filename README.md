@@ -83,7 +83,7 @@ Säkerhetskopiorna hamnar i samma mapp, och du kan välja en extra plats, till e
 (från 4.9.0) sparas också daterade, krypterade kopior i din egen Dropbox, Google Drive, OneDrive eller iCloud — själva
 bokföringen ligger kvar på datorn. Avinstallerar du programmet ligger bokföringen kvar.
 
-**Skannad efter virus.** Varje installationsfil skannas med Microsoft Defender innan den läggs upp här (5.25.0: inga
+**Skannad efter virus.** Varje installationsfil skannas med Microsoft Defender innan den läggs upp här (5.26.0: inga
 fynd). 4.2.0 kontrollerades också på VirusTotal (51 av 52 rena, ett maskininlärningsfalsklarm — se nedan).
 
 **Säkerhetsgranskad.** Hela koden har granskats i flera omgångar med AI-verktyg, senast i december 2026. Säkerheten
@@ -92,6 +92,10 @@ utomstående säkerhetsföretag har granskat programmet. Hittar du en brist: rap
 
 **Testat.** Varje version testas automatiskt med över 14 000 tester (moms, bokföring, SIE, filer, säkerhet) innan den
 släpps, och startas på riktigt innan installationsfilen byggs.
+
+**Så provas BokföraX.** Påhittade företag körs genom hela året, från första fakturan till bokslutet, och siffrorna jämförs med ett
+facit som räknats fram för sig ur reglerna. Proven görs med hjälp av AI-verktyg. Hittas ett fel rättas det, och rättningen
+står i versionshistoriken.
 
 **Vem står bakom.** BokföraX utvecklas av en privatperson i Sverige, Nader, som själv använder programmet för sin
 bokföring. Frågor och synpunkter tas emot under [Issues](../../issues).
@@ -104,7 +108,7 @@ varningen inte visas.
 
 **Är filen säker?** Det är förståeligt att vara försiktig med en .exe-fil från nätet. Så här kan du kontrollera den:
 
-- **Antivirus:** installationsfilen för 5.25.0 är skannad med Microsoft Defender (virusdefinitioner 1.467.182.0) utan
+- **Antivirus:** installationsfilen för 5.26.0 är skannad med Microsoft Defender (virusdefinitioner 1.469.70.0) utan
   fynd. Du kan själv högerklicka på filen → **Skanna med Microsoft Defender**.
 - **VirusTotal** (ett 50-tal antivirusprogram på en gång): **51 av 52 hittar ingenting** —
   [se resultatet för 4.2.0](https://www.virustotal.com/gui/file/f5d04367fe20d6c4db36db44d3642eabdf22b3724f14cd68e2bab76f5f8ca04e). Ett enda program (Trapmine) ger en
@@ -114,8 +118,8 @@ varningen inte visas.
   den packar bara upp sina egna installationsfiler. De 100 programfiler som ingår (bland annat Microsofts .NET-filer)
   har 0 träffar. Utvecklarens kommentar om filen finns under
   [Community på VirusTotal](https://www.virustotal.com/gui/file/f5d04367fe20d6c4db36db44d3642eabdf22b3724f14cd68e2bab76f5f8ca04e/community).
-- **Att filen är oförändrad:** kör i PowerShell `Get-FileHash .\BokforaX-Setup-5.25.0.exe` — svaret ska vara
-  `59D720B4021E354D97BB8078448431B6801DB185D761EFE0894F8E49EB06D932` (står också under Releases).
+- **Att filen är oförändrad:** kör i PowerShell `Get-FileHash .\BokforaX-Setup-5.26.0.exe` — svaret ska vara
+  `88BBD7000B828A2CB59BF9169EDE21F27F05AFF9D4A23717BB04DE418568D2C5` (står också under Releases).
 - **Hämta bara härifrån.** BokföraX sprids inte någon annanstans.
 
 **Prova först med ett exempelföretag.** **Hjälp → Prova med exempelföretag…** öppnar det påhittade företaget
@@ -174,6 +178,11 @@ godkänn i mobilen. Appen kopplas till BokföraX på din dator (eller till en eg
 under **Inställningar → Mobilkoppling** i Windows- eller Mac-programmet. Från version 1.15 kan ett litet företag också
 bokföra direkt i telefonen, utan dator. Vill du bara titta först: tryck **Prova med demodata**
 i appen, så visas ett påhittat företag utan koppling. **Krav:** iPhone med iOS 18 eller senare.
+
+### Flyttar du från ett annat program?
+
+Jämför resultat- och balansrapporten i BokföraX med rapporterna från ditt gamla program innan du bokför vidare. De ska visa
+samma siffror. Behåll det gamla programmet tills du har kontrollerat det. Hittar du en skillnad får du gärna skriva till oss.
 
 ## Synpunkter och felrapporter
 
